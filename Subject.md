@@ -14,33 +14,33 @@ OnVisibleScript.cs
 using  UnityEngine ; 
 using  UniRx ; 
 /// <summary> 
-/// GameObject가 카메라에 찍힌 것을 통지하는 스크립트 
+/// 카메라에 찍힌 GameObject를 통지하는 스크립트 
 /// </ summary> 
 public  class  OnVisibleScript  :  MonoBehaviour 
 { 
     /// <summary> 
     /// 카메라에 비친 GameObject를 흘리는 스트림 
     /// </ summary> 
-    Subject < GameObject >  onVisibleStream  =  new  Subject < GameObject > ();
+    Subject <GameObject>  onVisibleStream  =  new Subject <GameObject> ();
 
     /// <summary> 
     /// 외부에 공개하는 Observable 
     /// </ summary> 
-    public  IObservable < GameObject >  OnVisibleObservable 
+    public IObservable <GameObject>  OnVisibleObservable 
     { 
         get 
         { 
-            return  onVisibleStream . AsObservable (); 
+            return  onVisibleStream.AsObservable (); 
         } 
     }
 
     /// <summary> 
-    /// 카메라에 비친 때 실행되는 Unity 콜백 
+    /// 카메라에 비칠 때 실행되는 Unity 콜백 
     /// </ summary> 
-    public  void  OnBecameVisible () 
+    public void OnBecameVisible () 
     { 
-        // OnNext에서 자신의 GameObject를 스트림에 흐르는 
-        onVisibleStream . OnNext ( this . gameObject ); 
+        // OnNext에서 자신의 GameObject를 스트림에 보낸다. 
+        onVisibleStream.OnNext ( this.gameObject ); 
     } 
 }
 ```
@@ -91,24 +91,23 @@ using  System ;
 
 public  class  ObserveScript  :  MonoBehaviour  { 
     /// <summary> 
-    /// TargetCube을 묶는 GameObject 
-    /// UnityEditor에서 설정해두면 
+    /// TargetCube들을 자식으로 가지는 GameObject라고 가정.
     /// </ summary> 
     public  GameObject  cubes ;
 
     void  Start () 
     { 
         // OnVisibleScript을 함께 취득 
-        var  onVisibleScripts  =  cubes . GetComponentsInChildren < OnVisibleScript > ();
+        var  onVisibleScripts  =  cubes.GetComponentsInChildren <OnVisibleScript> ();
 
         // Merge에서 여러 OnVisibleObservable을 하나로 통합 
         var  allOnVisibleObservable  =  Observable 
-            . Merge ( onVisibleScripts . Select ( x  =>  x . OnVisibleObservable ));
+            .Merge ( onVisibleScripts.Select ( x  =>  x.OnVisibleObservable ));
 
         // 250ms 이내에 화면에 함께 찍힌 GameObject를 세는 
         allOnVisibleObservable 
-            . Buffer ( allOnVisibleObservable . Throttle ( TimeSpan . FromMilliseconds ( 250 ))) 
-            . Subscribe ( x  =>  Debug . Log ( x . Count )); 
+            .Buffer ( allOnVisibleObservable.Throttle ( TimeSpan.FromMilliseconds ( 250 ))) 
+            .Subscribe ( x  =>  Debug.Log ( x.Count )); 
     }
 
 }
@@ -119,7 +118,7 @@ public  class  ObserveScript  :  MonoBehaviour  {
 ``` csharp
 // Merge에서 여러 OnVisibleObservable을 하나로 통합 
 var  allOnVisibleObservable  =  Observable 
-    . Merge ( onVisibleScripts . Select ( x  =>  x . OnVisibleObservable ));
+    . Merge ( onVisibleScripts.Select ( x  =>  x.OnVisibleObservable ));
 ```
 
 Buffer는 이벤트가 모음으로 정리하고 있고, 해제 이벤트가 올 때까지 계속 실속 계속합니다. Buffer 해제 ​​이벤트는 Throttle을 사용 생성합니다.
@@ -131,7 +130,7 @@ Throttle은 마지막으로 값이 와서 일정 기간 경과하면 발화 하�
 buffer
 // 250ms 이내에 화면에 함께 찍힌 GameObject를 세는 
 allOnVisibleObservable 
-    . Buffer ( allOnVisibleObservable . Throttle ( TimeSpan . FromMilliseconds ( 250 ))) 
-    . Subscribe ( x  =>  Debug . Log ( x . Count ));
+    .Buffer ( allOnVisibleObservable.Throttle ( TimeSpan.FromMilliseconds (250))) 
+    .Subscribe ( x  =>  Debug.Log ( x . Count ));
 ```
 
