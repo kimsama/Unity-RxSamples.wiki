@@ -104,7 +104,7 @@ public  class  ObserveScript  :  MonoBehaviour  {
         var  allOnVisibleObservable  =  Observable 
             .Merge ( onVisibleScripts.Select ( x  =>  x.OnVisibleObservable ));
 
-        // 250ms 이내에 화면에 함께 찍힌 GameObject를 세는 
+        // 250ms 이내에 화면에 함께 찍힌 GameObject의 개수를 센다. 
         allOnVisibleObservable 
             .Buffer ( allOnVisibleObservable.Throttle ( TimeSpan.FromMilliseconds ( 250 ))) 
             .Subscribe ( x  =>  Debug.Log ( x.Count )); 
@@ -113,7 +113,7 @@ public  class  ObserveScript  :  MonoBehaviour  {
 }
 ```
 
- Observable.Merge ()를 사용하여 여러 스트림을 하나의 스트림을 allOnVisibleObservable로 합성
+Observable.Merge()를 사용하여 여러 스트림을 하나의 스트림을 allOnVisibleObservable로 합성
 
 ``` csharp
 // Merge에서 여러 OnVisibleObservable을 하나로 통합 
@@ -121,14 +121,14 @@ var  allOnVisibleObservable  =  Observable
     . Merge ( onVisibleScripts.Select ( x  =>  x.OnVisibleObservable ));
 ```
 
-Buffer는 이벤트가 모음으로 정리하고 있고, 해제 이벤트가 올 때까지 계속 실속 계속합니다. Buffer 해제 ​​이벤트는 Throttle을 사용 생성합니다.
+Buffer는 이벤트들을 모으는 작업을 해제 이벤트가 올 때까지 계속 실행한다. Buffer 해제 ​​이벤트는 Throttle을 사용 생성합니다.
 
-Throttle은 마지막으로 값이 와서 일정 기간 경과하면 발화 하는 것입니다. 이번에는 마지막에 값이 와서 250m 초 이상 지나면 Buffer를 해제하기 로했습니다. (즉, 250ms 이내에 화면에 비친 것은 동시에 비친 것으로 계산된다)
+Throttle은 마지막으로 값이 와서 일정 시간이 경과하면 해제 이벤트를 통보한다. 이 경우에는 마지막 값이 온 후 250m 초 이상 지나면 Buffer를 해제한다. (즉, 250ms 이내에 화면에 비친 것은 동시에 비친 것으로 계산된다)
 
 
 ``` csharp
 buffer
-// 250ms 이내에 화면에 함께 찍힌 GameObject를 세는 
+// 250ms 이내에 화면에 함께 찍힌 GameObject의 개수를 센다. 
 allOnVisibleObservable 
     .Buffer ( allOnVisibleObservable.Throttle ( TimeSpan.FromMilliseconds (250))) 
     .Subscribe ( x  =>  Debug.Log ( x . Count ));
