@@ -15,7 +15,7 @@ Observable.Range ( 1 ,  10 )
     .Subscribe ( x  => 
     { 
         // Buffer의 내용을 표시 
-        Debug.Log ( x . Aggregate < string > (( p ,  c )  =>  p.ToString ()  +  ","  +  c.ToString ())); 
+        Debug.Log ( x.Aggregate <string> (( p,  c )  =>  p.ToString ()  +  ","  +  c.ToString ())); 
     });
 ```
 
@@ -35,7 +35,7 @@ Observable.Range ( 1 ,  10 )
     .Subscribe ( x  => 
     { 
         // Buffer의 내용을 표시 
-        Debug . Log ( x . Aggregate < string > (( p ,  c )  =>  p . ToString ()  +  ","  +  c . ToString ())); 
+        Debug.Log (x.Aggregate <string> (( p, c )  =>  p.ToString()  +  ","  +  c . ToString ())); 
     });
 ```
 
@@ -84,4 +84,13 @@ this . UpdateAsObservable ()
     .Where ( x  =>  x.Count  ==  2 )  // OnCompleted시 1 개만 흘러 나오는 것을 컷 
     .Select ( x  =>  x.Last ()  -  x.First ()) 
     .Subscribe ( x  =>  Debug.Log ( "Delta :"  +  x ));
+```
+
+다음은 Buffer(n, 1)을 이용해서 Update시 Time.deltatime의 평균을 계산하는 코드이다. 
+``` csharp
+this . UpdateAsObservable () 
+    .Select ( _  =>  Time.deltaTime ) 
+    .Buffer ( 10,  1 ) 
+    .Select ( x  =>  x.Average ()) 
+    .Subscribe ( x  =>  Debug . Log ( "Average :"  +  x ));
 ```
