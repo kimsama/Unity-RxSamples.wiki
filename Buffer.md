@@ -86,7 +86,7 @@ this . UpdateAsObservable ()
     .Subscribe ( x  =>  Debug.Log ( "Delta :"  +  x ));
 ```
 
-다음은 Buffer(n, 1)을 이용해서 Update시 Time.deltatime의 평균을 계산하는 코드이다. 
+다음은 Buffer(n, 1)을 이용해서 Update의 10회 호출시 Time.deltatime의 평균을 계산하는 코드이다. 
 ``` csharp
 this . UpdateAsObservable () 
     .Select ( _  =>  Time.deltaTime ) 
