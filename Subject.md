@@ -1,4 +1,6 @@
 
+[original pages can be found here](http://qiita.com/toRisouP/items/83fd28b6d4a70a7ed1d2)
+
 Subject<T>를 이용한 값의 통지
 ---------------------------
 
@@ -74,3 +76,7 @@ OnNext ()이 값을 통지하거나 "Event를 발화하는"것과 같은 처리�
 
 Subscribe ()가 기존의 Event에서 "EventHandler 등록"에 해당한다고 생각하세요.
 Event를 사용하는 경우 대리자를 정의하고 EvetnArgs을 정의하는 등 복잡한 처리가 많았 습니다만 UniRx 절대로 Subject를 정의하는 것만으로 매우 간단하게 쓸 수 있습니다.
+
+이벤트 합성
+==========
+
