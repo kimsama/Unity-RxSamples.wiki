@@ -1,4 +1,6 @@
-sequential or concurrent downloading
+**Q**: I have a list of urls & want to download files from those urls sequentially. How can I do that with UniRX ?
+
+**A**: Create List<IObservable<T>>. and select actions,
 
 ``` csharp
 // does not run yet.
